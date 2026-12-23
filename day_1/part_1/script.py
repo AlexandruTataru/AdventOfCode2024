@@ -1,18 +1,29 @@
-first_list = []
-second_list = []
-with open('input.txt', 'r') as file:
-    for line in file:
-        first, second = line.split('   ')
-        first, second = int(first), int(second)
-        first_list.append(first)
-        second_list.append(second)
+def parse_location_lists(lines):
+    first_list = []
+    second_list = []
 
-first_list.sort()
-second_list.sort()
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        first, second = line.split()
+        first_list.append(int(first))
+        second_list.append(int(second))
 
-total_diff = 0
+    return first_list, second_list
 
-for i in range(len(first_list)):
-    total_diff += abs(first_list[i] - second_list[i])
 
-print(total_diff)
+def calculate_total_distance(lines):
+    first_list, second_list = parse_location_lists(lines)
+    first_list.sort()
+    second_list.sort()
+    return sum(abs(first - second) for first, second in zip(first_list, second_list))
+
+
+def main():
+    with open('input.txt', 'r') as file:
+        print(calculate_total_distance(file))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,10 +1,17 @@
 import re
 
-total_sum = 0
-with open('input.txt', 'r') as file:
-    for line in file:
-        for match in re.findall('mul\(\d+,\d+\)', line):
-            groups = re.search('mul\((\d+),(\d+)\)', match)
-            total_sum += (int(groups.group(1)) * int(groups.group(2)))
 
-print(total_sum)
+def calculate_mul_total(memory):
+    total = 0
+    for first, second in re.findall(r'mul\((\d+),(\d+)\)', memory):
+        total += int(first) * int(second)
+    return total
+
+
+def main():
+    with open('input.txt', 'r') as file:
+        print(calculate_mul_total(file.read()))
+
+
+if __name__ == '__main__':
+    main()
