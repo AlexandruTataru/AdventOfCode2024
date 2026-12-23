@@ -1,33 +1,45 @@
 def are_reports_safe(reports):
+    if len(reports) < 2:
+        return True
+
     increasing_sort = sorted(reports)
     decreasing_sort = sorted(reports, reverse=True)
-
     if reports != increasing_sort and reports != decreasing_sort:
         return False
 
-    good_diff = True
-    last = reports[0]
-    for i in range(1, len(reports)):
-        if abs(reports[i] - last) > 3 or abs(reports[i] - last) < 1:
-            good_diff = False
-            break
-        last = reports[i]
+    for previous, current in zip(reports, reports[1:]):
+        difference = abs(current - previous)
+        if difference < 1 or difference > 3:
+            return False
 
-    return good_diff
+    return True
 
-safer_reports_count = 0
-with open('input.txt', 'r') as file:
-    for line in file:
-        reports = [int(val) for val in line.split(' ')]
 
-        safe_report = False
-        for val in reports:
-            reports_copy = list(reports)
-            reports_copy.remove(val)
-            if safe_report is False and are_reports_safe(reports_copy):
-                safe_report = True
+def count_safer_reports(lines):
+    safer_reports_count = 0
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        reports = [int(value) for value in line.split()]
 
-        if safe_report:
+        if are_reports_safe(reports):
             safer_reports_count += 1
+            continue
 
-print(safer_reports_count)
+        for index in range(len(reports)):
+            reports_copy = reports[:index] + reports[index + 1:]
+            if are_reports_safe(reports_copy):
+                safer_reports_count += 1
+                break
+
+    return safer_reports_count
+
+
+def main():
+    with open('input.txt', 'r') as file:
+        print(count_safer_reports(file))
+
+
+if __name__ == '__main__':
+    main()

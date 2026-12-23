@@ -1,15 +1,27 @@
-first_list = []
-second_list = []
-with open('input.txt', 'r') as file:
-    for line in file:
-        first, second = line.split('   ')
-        first, second = int(first), int(second)
-        first_list.append(first)
-        second_list.append(second)
+def parse_location_lists(lines):
+    first_list = []
+    second_list = []
 
-total_similarity = 0
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        first, second = line.split()
+        first_list.append(int(first))
+        second_list.append(int(second))
 
-for first in first_list:
-    total_similarity += (first * second_list.count(first))
+    return first_list, second_list
 
-print(total_similarity)
+
+def calculate_total_similarity(lines):
+    first_list, second_list = parse_location_lists(lines)
+    return sum(first * second_list.count(first) for first in first_list)
+
+
+def main():
+    with open('input.txt', 'r') as file:
+        print(calculate_total_similarity(file))
+
+
+if __name__ == '__main__':
+    main()
